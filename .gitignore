@@ -2,6 +2,7 @@
 /target
 /.idea
 /.vscode
+readme.md
 report/*.aux
 report/*.fdb_latexmk
 report/*.fls

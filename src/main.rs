@@ -1,7 +1,7 @@
 use clap::Parser;
 use crossterm::tty::IsTty;
+use logsmith::analytics::{TimeBucket, compute_summary};
 use logsmith::app::AppState;
-use logsmith::analytics::{compute_summary, TimeBucket};
 use logsmith::cli::Cli;
 use logsmith::cli::CommandKind;
 use logsmith::error::AppResult;

@@ -1,4 +1,4 @@
-use logsmith::analytics::{compute_summary, TimeBucket};
+use logsmith::analytics::{TimeBucket, compute_summary};
 use logsmith::load::load_records_from_path;
 use std::path::Path;
 

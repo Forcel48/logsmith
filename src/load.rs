@@ -6,6 +6,7 @@ use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::path::Path;
 
+/// Load records from a JSONL or NDJSON file and collect skip statistics.
 pub fn load_records_from_path(path: &Path) -> AppResult<LoadReport> {
     let file = File::open(path)?;
     let reader = BufReader::new(file);

@@ -1,6 +1,7 @@
 use crate::error::{AppError, AppResult};
 use chrono::{DateTime, Utc};
 
+/// One parsed query predicate.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Filter {
     Eq { field: String, value: String },
@@ -9,12 +10,14 @@ pub enum Filter {
     TsLe(DateTime<Utc>),
 }
 
+/// Ordering applied to query results.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SortOrder {
     TimeDesc,
     TimeAsc,
 }
 
+/// Parsed query including filters and execution modifiers.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Query {
     pub filters: Vec<Filter>,
@@ -22,6 +25,7 @@ pub struct Query {
     pub limit: Option<usize>,
 }
 
+/// Parse the lightweight query DSL into a structured query object.
 pub fn parse_query(input: &str) -> AppResult<Query> {
     let mut filters = Vec::new();
     let mut sort = SortOrder::TimeDesc;

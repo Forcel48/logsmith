@@ -1,5 +1,6 @@
 use thiserror::Error;
 
+/// Application error type shared across CLI, loader, query, and export code.
 #[derive(Debug, Error)]
 pub enum AppError {
     #[error("io error: {0}")]
@@ -14,4 +15,5 @@ pub enum AppError {
     Message(String),
 }
 
+/// Standard result alias for the application.
 pub type AppResult<T> = Result<T, AppError>;

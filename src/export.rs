@@ -4,6 +4,7 @@ use std::fs::File;
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
+/// Export filtered records as JSONL while preserving the original JSON payload.
 pub fn export_as_jsonl(records: &[LogRecord], path: &Path) -> AppResult<()> {
     let file = File::create(path)?;
     let mut writer = BufWriter::new(file);
@@ -15,6 +16,7 @@ pub fn export_as_jsonl(records: &[LogRecord], path: &Path) -> AppResult<()> {
     Ok(())
 }
 
+/// Export filtered records as CSV with the core visible fields.
 pub fn export_as_csv(records: &[LogRecord], path: &Path) -> AppResult<()> {
     let file = File::create(path)?;
     let mut writer = csv::Writer::from_writer(file);

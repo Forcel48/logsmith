@@ -14,3 +14,31 @@ acceptance tests.
 
 This layout keeps each test file focused on one layer while still covering the
 main user workflows end to end.
+
+## Current Results
+
+- Total automated tests: `42`
+- CLI acceptance tests: `25`
+- `cargo test`: PASS
+- `cargo llvm-cov --summary-only`: `75.66%` region coverage
+- `tokei src`: `939` Rust code lines
+- `tokei src tests`: `1298` Rust code lines
+- `rust-code-analysis-cli`: ACC `3.43` across `61` functions
+
+## Reproduction Commands
+
+Install the complexity tool in a fresh environment with:
+
+```bash
+cargo install rust-code-analysis-cli --locked
+```
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+cargo llvm-cov --summary-only
+tokei src
+tokei src tests
+rust-code-analysis-cli -p src -m -O json --pr | jq -s '([.[] | .. | objects | select(.kind? == "function") | .metrics.cyclomatic.sum]) as $values | {functions: ($values | length), acc: (($values | add) / ($values | length)), min: ($values | min), max: ($values | max)}'
+```

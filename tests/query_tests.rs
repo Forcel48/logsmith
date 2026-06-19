@@ -1,7 +1,7 @@
-use logsmith::index::LogIndex;
 use logsmith::app::AppState;
+use logsmith::index::LogIndex;
 use logsmith::load::load_records_from_path;
-use logsmith::query::{parse_query, SortOrder};
+use logsmith::query::{SortOrder, parse_query};
 use std::path::Path;
 
 #[test]

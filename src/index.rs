@@ -3,6 +3,7 @@ use crate::models::LogRecord;
 use crate::query::{Filter, Query, SortOrder};
 use std::collections::{HashMap, HashSet};
 
+/// In-memory index over loaded log records.
 #[derive(Debug, Clone)]
 pub struct LogIndex {
     records: Vec<LogRecord>,
@@ -11,13 +12,20 @@ pub struct LogIndex {
 }
 
 impl LogIndex {
+    /// Build an index from a collection of parsed log records.
     pub fn build(records: Vec<LogRecord>) -> Self {
         let mut level_index: HashMap<String, Vec<usize>> = HashMap::new();
         let mut service_index: HashMap<String, Vec<usize>> = HashMap::new();
 
         for (idx, record) in records.iter().enumerate() {
-            level_index.entry(record.level.clone()).or_default().push(idx);
-            service_index.entry(record.service.clone()).or_default().push(idx);
+            level_index
+                .entry(record.level.clone())
+                .or_default()
+                .push(idx);
+            service_index
+                .entry(record.service.clone())
+                .or_default()
+                .push(idx);
         }
 
         Self {
@@ -27,6 +35,7 @@ impl LogIndex {
         }
     }
 
+    /// Execute a parsed query and return the matching records.
     pub fn execute(&self, query: &Query) -> AppResult<Vec<LogRecord>> {
         let mut candidates: Vec<usize> = (0..self.records.len()).collect();
 

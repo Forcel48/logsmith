@@ -49,3 +49,14 @@ cargo fmt
 cargo clippy --all-targets -- -D warnings
 cargo test
 ```
+
+## Verification Snapshot
+
+- `cargo fmt --check`: PASS
+- `cargo clippy --all-targets -- -D warnings`: PASS
+- `cargo test`: PASS with `42` tests
+- `cargo llvm-cov --summary-only`: PASS with `75.66%` region coverage
+- `tokei src`: `939` Rust code lines
+- `tokei src tests`: `1298` Rust code lines
+- `rust-code-analysis-cli`: ACC `3.43` across `61` functions
+- Acceptance tests: `25`

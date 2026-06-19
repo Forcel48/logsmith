@@ -2,12 +2,14 @@ use crate::models::LogRecord;
 use chrono::{SecondsFormat, Timelike};
 use std::collections::BTreeMap;
 
+/// Time bucket size used when grouping log records into a histogram.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TimeBucket {
     Minute,
     Hour,
 }
 
+/// Aggregated summary for a filtered log result set.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Summary {
     pub total_hits: usize,
@@ -16,6 +18,7 @@ pub struct Summary {
     pub time_histogram: BTreeMap<String, usize>,
 }
 
+/// Compute grouped analytics for the provided records.
 pub fn compute_summary(records: &[LogRecord], bucket: TimeBucket) -> Summary {
     let mut level_counts = BTreeMap::new();
     let mut service_counts = BTreeMap::new();

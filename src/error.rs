@@ -8,6 +8,8 @@ pub enum AppError {
     Json(#[from] serde_json::Error),
     #[error("timestamp parse error: {0}")]
     Chrono(#[from] chrono::ParseError),
+    #[error("csv error: {0}")]
+    Csv(#[from] csv::Error),
     #[error("{0}")]
     Message(String),
 }

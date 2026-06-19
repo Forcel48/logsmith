@@ -1,3 +1,4 @@
+pub mod analytics;
 pub mod cli;
 pub mod error;
 pub mod index;

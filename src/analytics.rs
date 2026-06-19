@@ -1,0 +1,52 @@
+use crate::models::LogRecord;
+use chrono::{SecondsFormat, Timelike};
+use std::collections::BTreeMap;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TimeBucket {
+    Minute,
+    Hour,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Summary {
+    pub total_hits: usize,
+    pub level_counts: BTreeMap<String, usize>,
+    pub service_counts: BTreeMap<String, usize>,
+    pub time_histogram: BTreeMap<String, usize>,
+}
+
+pub fn compute_summary(records: &[LogRecord], bucket: TimeBucket) -> Summary {
+    let mut level_counts = BTreeMap::new();
+    let mut service_counts = BTreeMap::new();
+    let mut time_histogram = BTreeMap::new();
+
+    for record in records {
+        *level_counts.entry(record.level.clone()).or_insert(0) += 1;
+        *service_counts.entry(record.service.clone()).or_insert(0) += 1;
+
+        let bucket_timestamp = match bucket {
+            TimeBucket::Minute => record
+                .timestamp
+                .with_second(0)
+                .expect("valid second")
+                .to_rfc3339_opts(SecondsFormat::Secs, true),
+            TimeBucket::Hour => record
+                .timestamp
+                .with_minute(0)
+                .expect("valid minute")
+                .with_second(0)
+                .expect("valid second")
+                .to_rfc3339_opts(SecondsFormat::Secs, true),
+        };
+
+        *time_histogram.entry(bucket_timestamp).or_insert(0) += 1;
+    }
+
+    Summary {
+        total_hits: records.len(),
+        level_counts,
+        service_counts,
+        time_histogram,
+    }
+}

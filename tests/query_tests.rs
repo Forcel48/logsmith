@@ -1,4 +1,5 @@
 use logsmith::index::LogIndex;
+use logsmith::app::AppState;
 use logsmith::load::load_records_from_path;
 use logsmith::query::{parse_query, SortOrder};
 use std::path::Path;
@@ -22,4 +23,18 @@ fn filters_by_level_service_message_and_time() {
     let result = index.execute(&query).unwrap();
     assert_eq!(result.len(), 1);
     assert_eq!(result[0].service, "auth");
+}
+
+#[test]
+fn app_state_tracks_selection_and_query_results() {
+    let report = load_records_from_path(Path::new("testdata/sample_app.jsonl")).unwrap();
+    let mut state = AppState::new(report.records);
+    assert_eq!(state.visible_records().len(), 3);
+
+    state.apply_query("level=ERROR").unwrap();
+    assert_eq!(state.visible_records().len(), 1);
+    assert_eq!(state.selected_record().unwrap().level, "ERROR");
+
+    state.apply_query("service=unknown").unwrap();
+    assert!(state.selected_record().is_none());
 }

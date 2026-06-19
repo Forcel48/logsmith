@@ -1,5 +1,6 @@
 use clap::Parser;
 use crossterm::tty::IsTty;
+use logsmith::app::AppState;
 use logsmith::analytics::{compute_summary, TimeBucket};
 use logsmith::cli::Cli;
 use logsmith::cli::CommandKind;
@@ -8,6 +9,7 @@ use logsmith::export::{export_as_csv, export_as_jsonl};
 use logsmith::index::LogIndex;
 use logsmith::load::load_records_from_path;
 use logsmith::query::parse_query;
+use logsmith::tui::run_tui;
 use std::path::Path;
 
 fn main() {
@@ -33,12 +35,16 @@ fn run() -> AppResult<()> {
 fn inspect(file: &Path, query: &str) -> AppResult<()> {
     let report = load_records_from_path(file)?;
     let index = LogIndex::build(report.records.clone());
-    let query = parse_query(query)?;
-    let records = index.execute(&query)?;
+    let parsed_query = parse_query(query)?;
+    let records = index.execute(&parsed_query)?;
     let summary = compute_summary(&records, TimeBucket::Hour);
 
     if std::io::stdout().is_tty() {
-        println!("interactive mode pending");
+        let mut state = AppState::new(report.records);
+        if !query.is_empty() {
+            state.apply_query(query)?;
+        }
+        run_tui(state)?;
     } else {
         println!("records: {}", records.len());
         println!("skipped_rows: {}", report.skipped_rows);

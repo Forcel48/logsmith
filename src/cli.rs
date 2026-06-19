@@ -17,6 +17,8 @@ pub enum CommandKind {
     Inspect {
         #[arg(value_name = "FILE")]
         file: PathBuf,
+        #[arg(long, default_value = "")]
+        query: String,
     },
     Export {
         #[arg(value_name = "FILE")]

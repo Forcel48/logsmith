@@ -1,0 +1,3 @@
+{"timestamp":"2026-06-01T09:00:00Z","level":"INFO","service":"api","message":"request accepted","request_id":"r-100","latency_ms":23}
+{"timestamp":"2026-06-01T09:01:05Z","level":"ERROR","service":"auth","message":"token validation failed","request_id":"r-101","user_id":"u-77"}
+{"timestamp":"2026-06-01T09:03:11Z","level":"WARN","service":"billing","message":"invoice lookup slow","request_id":"r-102","latency_ms":731}

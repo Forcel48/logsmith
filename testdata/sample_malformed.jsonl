@@ -1,0 +1,5 @@
+{"timestamp":"2026-06-01T09:00:00Z","level":"INFO","service":"api","message":"healthy"}
+{"timestamp":"2026-06-01T09:00:10Z","level":"WARN","service":"api","message":"retrying"}
+{"timestamp":"invalid-ts","level":"ERROR","service":"api","message":"boom"}
+{"timestamp":"2026-06-01T09:02:00Z","service":"api","message":"missing level"}
+not-json

@@ -1,3 +1,5 @@
+//! Stateful helpers shared by the TUI event loop and render path.
+
 use crate::analytics::{Summary, TimeBucket, compute_summary};
 use crate::error::AppResult;
 use crate::index::LogIndex;

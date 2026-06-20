@@ -1,27 +1,38 @@
+//! Query language parsing for filtering, sorting, and limiting results.
+
 use crate::error::{AppError, AppResult};
 use chrono::{DateTime, Utc};
 
 /// One parsed query predicate.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Filter {
+    /// Exact equality match for a supported string field.
     Eq { field: String, value: String },
+    /// Case-insensitive substring match for a supported string field.
     Contains { field: String, value: String },
+    /// Inclusive lower bound over the timestamp field.
     TsGe(DateTime<Utc>),
+    /// Inclusive upper bound over the timestamp field.
     TsLe(DateTime<Utc>),
 }
 
 /// Ordering applied to query results.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SortOrder {
+    /// Show newest records first.
     TimeDesc,
+    /// Show oldest records first.
     TimeAsc,
 }
 
 /// Parsed query including filters and execution modifiers.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Query {
+    /// Structured predicates combined with logical AND.
     pub filters: Vec<Filter>,
+    /// Ordering applied after filtering.
     pub sort: SortOrder,
+    /// Maximum number of records returned after sorting.
     pub limit: Option<usize>,
 }
 

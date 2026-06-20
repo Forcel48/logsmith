@@ -1,3 +1,5 @@
+//! In-memory indexing and query execution over loaded log records.
+
 use crate::error::AppResult;
 use crate::models::LogRecord;
 use crate::query::{Filter, Query, SortOrder};

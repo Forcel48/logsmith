@@ -1,3 +1,5 @@
+//! Record loading and normalization from newline-delimited JSON files.
+
 use crate::error::{AppError, AppResult};
 use crate::models::{LoadReport, LogRecord};
 use chrono::{DateTime, Utc};

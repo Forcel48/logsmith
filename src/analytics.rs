@@ -1,3 +1,5 @@
+//! Aggregation helpers for filtered log records.
+
 use crate::models::LogRecord;
 use chrono::{SecondsFormat, Timelike};
 use std::collections::BTreeMap;
@@ -5,16 +7,22 @@ use std::collections::BTreeMap;
 /// Time bucket size used when grouping log records into a histogram.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TimeBucket {
+    /// Group records by minute.
     Minute,
+    /// Group records by hour.
     Hour,
 }
 
 /// Aggregated summary for a filtered log result set.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Summary {
+    /// Total number of matched records.
     pub total_hits: usize,
+    /// Number of records per log level.
     pub level_counts: BTreeMap<String, usize>,
+    /// Number of records per service name.
     pub service_counts: BTreeMap<String, usize>,
+    /// Number of records per normalized timestamp bucket.
     pub time_histogram: BTreeMap<String, usize>,
 }
 

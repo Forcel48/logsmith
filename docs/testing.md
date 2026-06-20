@@ -24,6 +24,7 @@ main user workflows end to end.
 - `tokei src`: `939` Rust code lines
 - `tokei src tests`: `1298` Rust code lines
 - `rust-code-analysis-cli`: ACC `3.43` across `61` functions
+- Public rustdoc coverage: `30/30` documented public items
 
 ## Reproduction Commands
 

@@ -1,3 +1,5 @@
+//! Terminal rendering and keyboard interaction for browsing filtered results.
+
 use crate::app::AppState;
 use crate::error::AppResult;
 use crossterm::ExecutableCommand;
